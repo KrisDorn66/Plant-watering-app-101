@@ -5,9 +5,22 @@ Your prototype shows *what* the product looks like. This document explains *why*
 ## 1. The idea
 
 - **Customer:** Who exactly is it for?
-- **Problem:** What problem do they have today, and how do they solve it now?
-- **Solution:** What does your product do differently or better?
-- **Revenue:** How does the company make money?
+Help Wheels connects S.T.F.X students who need to get somewhere without a car
+with willing drivers. Our first customer is a student who lives 12+ hours from
+Antigonish and can't afford a car or a flight home. Today their options are
+poor: the bus only runs on certain days and takes longer, taxis are far too
+expensive for long trips, and friends can cover a grocery run. In the Help
+Wheels app, riders can see the driver's profile and the car, which matters most
+on a long trip with someone they don't know. Drivers post one of two ride types.
+A "going anyway" ride is cheaper, like friends splitting gas. A "free time"
+ride costs more, because the rider pays for gas and the driver's time. Drivers
+join because short trips use so little gas that asking a friend for $1 feels
+awkward, and guaranteed payment removes that. A student who finds a driver from
+their hometown leaving the same day can save hundreds of dollars compared with
+airfare. Help Wheels earns money by keeping 20% of each fare charged before the
+driver is paid. Once the student network is established, the same platform can
+serve seniors needing rides to appointments and the wider Antigonish community,
+while taking cars off the road.
 
 ## 2. Where IT creates value
 
