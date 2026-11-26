@@ -85,12 +85,24 @@
   const savedCount = document.getElementById("saved-count");
   const tripForm = document.getElementById("trip-form");
   const postFeedback = document.getElementById("post-feedback");
+  const reviewForm = document.getElementById("review-form");
+  const reviewFeedback = document.getElementById("review-feedback");
+  const reviewGrid = document.getElementById("review-grid");
+  const reviewEmpty = document.getElementById("review-empty");
   const storedTrips = storage.get("driverTrips", []);
   const driverTrips = Array.isArray(storedTrips) ? storedTrips.filter(function (item) {
     return item && typeof item.id === "string" &&
       typeof item.name === "string" &&
       typeof item.category === "string" &&
       typeof item.description === "string";
+  }) : [];
+  const storedReviews = storage.get("riderReviews", []);
+  const riderReviews = Array.isArray(storedReviews) ? storedReviews.filter(function (item) {
+    return item && typeof item.id === "string" &&
+      typeof item.driver === "string" &&
+      typeof item.route === "string" &&
+      typeof item.rating === "number" && item.rating >= 1 && item.rating <= 5 &&
+      typeof item.text === "string";
   }) : [];
 
   function makeCard(item) {
@@ -249,9 +261,64 @@
     renderListings();
   });
 
+  function makeReviewCard(review) {
+    const card = document.createElement("article");
+    card.className = "card";
+
+    const title = document.createElement("h3");
+    title.textContent = "Review for " + review.driver;
+
+    const route = document.createElement("p");
+    route.className = "tag";
+    route.textContent = review.route;
+
+    const rating = document.createElement("p");
+    rating.className = "review-rating";
+    rating.setAttribute("role", "img");
+    rating.setAttribute("aria-label", review.rating + " out of 5 stars");
+    rating.textContent = "★".repeat(review.rating) + "☆".repeat(5 - review.rating);
+
+    const text = document.createElement("p");
+    text.textContent = review.text;
+
+    card.append(title, route, rating, text);
+    return card;
+  }
+
+  function renderReviews() {
+    reviewGrid.replaceChildren.apply(reviewGrid, riderReviews.map(makeReviewCard));
+    reviewEmpty.hidden = riderReviews.length > 0;
+  }
+
+  reviewForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    reviewFeedback.textContent = "";
+
+    const formData = new FormData(reviewForm);
+    const review = {
+      id: "review-" + Date.now(),
+      driver: formData.get("driver").trim(),
+      route: formData.get("route").trim(),
+      rating: Number(formData.get("rating")),
+      text: formData.get("text").trim()
+    };
+    const updatedReviews = [review].concat(riderReviews);
+
+    if (!storage.set("riderReviews", updatedReviews)) {
+      reviewFeedback.textContent = "Could not save your review in this browser. Check your browser storage settings and try again.";
+      return;
+    }
+
+    riderReviews.unshift(review);
+    reviewForm.reset();
+    reviewFeedback.textContent = "Review saved in this browser.";
+    renderReviews();
+  });
+
   // ----------------------------------------------------------
   // 5. Start up.
   // ----------------------------------------------------------
   renderListings();
+  renderReviews();
   showView();
 })();

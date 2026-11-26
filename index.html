@@ -11,7 +11,7 @@
 
   <!-- =========================================================
        HEADER: logo text + navigation.
-       Each link points to a "view" further down the page (#home, #explore, #about).
+       Each link points to a view further down the page (#home, #explore, #post, #reviews, #about).
        ========================================================= -->
   <header class="site-header">
     <a class="brand" href="#home"><span class="brand-car" aria-hidden="true">🚙</span><span id="brand-name">Help Wheels</span></a>
@@ -19,6 +19,7 @@
       <a href="#home">Home</a>
       <a href="#explore">Explore</a>
       <a href="#post">Post a trip</a>
+      <a href="#reviews">Reviews</a>
       <a href="#about">About</a>
     </nav>
   </header>
@@ -83,6 +84,7 @@
       <p class="empty" id="empty-message" hidden>Nothing matches your search.</p>
     </section>
 
+    <!-- VIEW 3: POST A TRIP -->
     <section id="post" data-view hidden>
       <h1>Offer a ride</h1>
       <p class="muted">Share your driver and trip details with fellow students.</p>
@@ -132,8 +134,49 @@
       </form>
     </section>
 
+    <!-- VIEW 4: RIDER REVIEWS -->
+    <section id="reviews" data-view hidden>
+      <h1>Rider reviews</h1>
+      <p class="muted">Share how your ride went and help other riders know what to expect.</p>
+      <p class="notice">Student prototype: use fictional details only. Reviews are saved in this browser and are not shared with other visitors.</p>
+
+      <form class="trip-form" id="review-form">
+        <label>
+          Driver's first name
+          <input name="driver" type="text" maxlength="40" required>
+        </label>
+        <label>
+          Trip route
+          <input name="route" type="text" maxlength="100" placeholder="e.g. Antigonish to Halifax" required>
+        </label>
+        <label>
+          Your rating
+          <select name="rating" required>
+            <option value="" selected disabled>Choose a rating</option>
+            <option value="5">5 stars — Excellent</option>
+            <option value="4">4 stars — Good</option>
+            <option value="3">3 stars — Okay</option>
+            <option value="2">2 stars — Poor</option>
+            <option value="1">1 star — Very poor</option>
+          </select>
+        </label>
+        <label class="form-wide">
+          Your experience
+          <textarea name="text" rows="4" maxlength="500" placeholder="What went well? What could other riders expect?" required></textarea>
+        </label>
+        <div class="form-wide">
+          <button class="button" type="submit">Submit review</button>
+          <p class="form-feedback" id="review-feedback" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+
+      <h2>Reviews from riders</h2>
+      <div class="grid" id="review-grid"></div>
+      <p class="empty" id="review-empty">No reviews yet. Be the first to share your experience.</p>
+    </section>
+
     <!-- =======================================================
-         VIEW 3: ABOUT — your team and your story.
+         VIEW 5: ABOUT — your team and your story.
          ======================================================= -->
     <section id="about" data-view hidden>
       <h1><span class="decorative-icon" aria-hidden="true">🗺️</span> About Help Wheels</h1>
