@@ -83,6 +83,15 @@
   const searchBox = document.getElementById("search-box");
   const emptyMessage = document.getElementById("empty-message");
   const savedCount = document.getElementById("saved-count");
+  const tripForm = document.getElementById("trip-form");
+  const postFeedback = document.getElementById("post-feedback");
+  const storedTrips = storage.get("driverTrips", []);
+  const driverTrips = Array.isArray(storedTrips) ? storedTrips.filter(function (item) {
+    return item && typeof item.id === "string" &&
+      typeof item.name === "string" &&
+      typeof item.category === "string" &&
+      typeof item.description === "string";
+  }) : [];
 
   function makeCard(item) {
     const card = document.createElement("article");
@@ -146,7 +155,7 @@
 
   function renderListings() {
     const query = searchBox.value.trim().toLowerCase();
-    const matches = LISTINGS.filter(function (item) {
+    const matches = driverTrips.concat(LISTINGS).filter(function (item) {
       const text = (item.name + " " + item.category + " " + item.description).toLowerCase();
       return text.indexOf(query) !== -1;
     });
@@ -157,6 +166,42 @@
   }
 
   searchBox.addEventListener("input", renderListings);
+
+  tripForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    postFeedback.textContent = "";
+
+    const formData = new FormData(tripForm);
+    const driver = formData.get("driver").trim();
+    const vehicle = formData.get("vehicle").trim();
+    const origin = formData.get("origin").trim();
+    const destination = formData.get("destination").trim();
+    const departure = formData.get("departure");
+    const seats = Number(formData.get("seats"));
+    const fare = Number(formData.get("fare"));
+    const notes = formData.get("notes").trim();
+    const fareText = fare.toFixed(2).replace(/\.?0+$/, "");
+    const trip = {
+      id: "driver-" + Date.now(),
+      name: "Ride to " + destination + " with " + driver,
+      category: destination,
+      description: origin + " to " + destination + " · " +
+        new Date(departure).toLocaleString() + " · " + vehicle + " · " +
+        seats + (seats === 1 ? " seat" : " seats") + " · $" + fareText + " per rider" +
+        (notes ? " · " + notes : "")
+    };
+    const updatedTrips = [trip].concat(driverTrips);
+
+    if (!storage.set("driverTrips", updatedTrips)) {
+      postFeedback.textContent = "Could not save your trip in this browser. Check your browser storage settings and try again.";
+      return;
+    }
+
+    driverTrips.unshift(trip);
+    tripForm.reset();
+    postFeedback.textContent = "Trip posted on this browser. It is now listed on the Explore page.";
+    renderListings();
+  });
 
   // ----------------------------------------------------------
   // 5. Start up.

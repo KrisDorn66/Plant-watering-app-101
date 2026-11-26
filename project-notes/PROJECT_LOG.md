@@ -24,6 +24,15 @@ Keep this up to date as you go — a few lines per work session is enough. It's 
 - **What broke, and how we fixed it:** An initial broader layout change was reverted. The existing Save handler did save rides, but rebuilding the list made its feedback easy to miss; it now updates the clicked button in place and announces the result. Browser-storage failure now gets explicit feedback.
 - **Committed?** no — changes are uncommitted.
 
+### Session 2 — 2026-11-26 — driver: not recorded
+
+- **Goal for this session:** Add a page where drivers can share their information and planned trips.
+- **Key prompts we gave Copilot** (paste the important ones):
+  1. “create a page on my website where drivers can post their information and trips”
+- **What worked:** Added a “Post a trip” page with driver name, vehicle, route, departure, seats, fare, and optional notes. New trips are saved in the current browser and appear in Explore, where they can be searched. Added responsive form styling, accessible feedback, and a notice explaining that this prototype uses fictional details and does not share posts between visitors. Checked JavaScript syntax, HTML structure and in-page navigation, and diff formatting.
+- **What broke, and how we fixed it:** Nothing reported.
+- **Committed?** no — changes are uncommitted.
+
 Copy this block for each session.
 
 ### Session — [date] — driver: [first name]
