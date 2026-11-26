@@ -207,18 +207,21 @@ h1 { line-height: 1.2; }
   gap: 16px;
 }
 .grid .card { overflow: hidden; border-color: #dce8df; }
-.grid .card::before {
-  position: absolute;
-  top: 9px;
-  right: 10px;
-  width: 68px;
-  height: 38px;
-  border: 1px dashed #9fc5b2;
-  border-radius: 12px;
-  background: linear-gradient(135deg, transparent 42%, #d7e9dd 43% 56%, transparent 57%);
-  content: "";
-  opacity: 0.72;
+.vehicle-photo { margin: -20px -20px 14px; }
+.vehicle-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #eaf3ed;
 }
+.vehicle-photo figcaption {
+  padding: 7px 20px 0;
+  color: var(--muted);
+  font-size: 0.68rem;
+  line-height: 1.35;
+}
+.vehicle-photo figcaption a { color: var(--brand-dark); }
 .listing-car {
   position: absolute;
   top: 12px;

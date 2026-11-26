@@ -97,10 +97,9 @@
     const card = document.createElement("article");
     card.className = "card";
 
-    const car = document.createElement("span");
-    car.className = "listing-car";
-    car.textContent = "🚙";
-    car.setAttribute("aria-hidden", "true");
+    const photo = Object.prototype.hasOwnProperty.call(VEHICLE_PHOTOS, item.vehicleModel)
+      ? VEHICLE_PHOTOS[item.vehicleModel]
+      : null;
 
     const tag = document.createElement("span");
     tag.className = "tag";
@@ -122,7 +121,48 @@
       toggleSaved(item.id, button);
     });
 
-    card.append(car, tag, title, text, button);
+    if (photo) {
+      const figure = document.createElement("figure");
+      figure.className = "vehicle-photo";
+
+      const image = document.createElement("img");
+      image.src = photo.src;
+      image.alt = "Illustrative photo of a " + item.vehicleModel;
+      image.loading = "lazy";
+      image.decoding = "async";
+
+      const caption = document.createElement("figcaption");
+      caption.append("Illustrative photo, resized/cropped: ");
+
+      const sourceLink = document.createElement("a");
+      sourceLink.href = photo.source;
+      sourceLink.target = "_blank";
+      sourceLink.rel = "noopener noreferrer";
+      sourceLink.textContent = photo.credit;
+      caption.append(sourceLink, document.createTextNode(" · "));
+
+      if (photo.licenseUrl) {
+        const licenseLink = document.createElement("a");
+        licenseLink.href = photo.licenseUrl;
+        licenseLink.target = "_blank";
+        licenseLink.rel = "noopener noreferrer";
+        licenseLink.textContent = photo.license;
+        caption.append(licenseLink);
+      } else {
+        caption.append(photo.license);
+      }
+
+      figure.append(image, caption);
+      card.append(figure);
+    } else {
+      const car = document.createElement("span");
+      car.className = "listing-car";
+      car.textContent = "🚙";
+      car.setAttribute("aria-hidden", "true");
+      card.append(car);
+    }
+
+    card.append(tag, title, text, button);
     return card;
   }
 
@@ -173,6 +213,7 @@
 
     const formData = new FormData(tripForm);
     const driver = formData.get("driver").trim();
+    const licenceClass = formData.get("licenceClass").trim();
     const vehicle = formData.get("vehicle").trim();
     const origin = formData.get("origin").trim();
     const destination = formData.get("destination").trim();
@@ -180,13 +221,18 @@
     const seats = Number(formData.get("seats"));
     const fare = Number(formData.get("fare"));
     const notes = formData.get("notes").trim();
+    const vehicleModel = Object.keys(VEHICLE_PHOTOS).find(function (model) {
+      return vehicle.toLowerCase().indexOf(model.toLowerCase()) !== -1;
+    });
     const fareText = fare.toFixed(2).replace(/\.?0+$/, "");
     const trip = {
       id: "driver-" + Date.now(),
       name: "Ride to " + destination + " with " + driver,
       category: destination,
+      vehicleModel: vehicleModel || null,
       description: origin + " to " + destination + " · " +
         new Date(departure).toLocaleString() + " · " + vehicle + " · " +
+        licenceClass + " licence · " +
         seats + (seats === 1 ? " seat" : " seats") + " · $" + fareText + " per rider" +
         (notes ? " · " + notes : "")
     };
