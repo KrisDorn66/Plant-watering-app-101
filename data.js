@@ -11,16 +11,16 @@
 // ============================================================
 
 const STARTUP = {
-  name: "YourStartup",
-  tagline: "One sentence that says what your startup does.",
-  pitch: "Who is your customer, what problem do they have, and why is your solution better than what they use today?"
+  name: "Help Wheels",
+  tagline: "A seat with a fellow student, wherever you're headed.",
+  pitch: "Help Wheels connects StFX students who need a ride with fellow students who have a car and are willing to drive. Find a more affordable alternative to expensive taxis, airfare, or long bus trips."
 };
 
 const LISTINGS = [
-  { id: 1, name: "Sample listing A", category: "Category 1", description: "A short description of this item." },
-  { id: 2, name: "Sample listing B", category: "Category 2", description: "A short description of this item." },
-  { id: 3, name: "Sample listing C", category: "Category 1", description: "A short description of this item." },
-  { id: 4, name: "Sample listing D", category: "Category 3", description: "A short description of this item." },
-  { id: 5, name: "Sample listing E", category: "Category 2", description: "A short description of this item." },
-  { id: 6, name: "Sample listing F", category: "Category 3", description: "A short description of this item." }
+  { id: 1, name: "Town run with Jamie", category: "Grocery run", description: "Going anyway: Jamie is driving a 2018 Honda Civic from campus to Antigonish groceries this afternoon. $3 per rider." },
+  { id: 2, name: "Halifax with Morgan", category: "Halifax", description: "Going anyway: Morgan has room in a 2020 Toyota Corolla for a Saturday trip to Halifax. $18 per rider." },
+  { id: 3, name: "Groceries with Alex", category: "Grocery run", description: "Going anyway: Alex is taking a 2017 Subaru Impreza into town tomorrow morning. Space for a few grocery bags. $2 per rider." },
+  { id: 4, name: "New Glasgow with Riley", category: "New Glasgow", description: "Free-time trip: Riley can drive a 2019 Mazda CX-5 to New Glasgow on Friday afternoon. $24 per rider." },
+  { id: 5, name: "Town trip with Taylor", category: "Grocery run", description: "Free-time trip: Taylor can take you from campus into Antigonish in a 2021 Hyundai Elantra. $10 per rider." },
+  { id: 6, name: "Halifax with Casey", category: "Halifax", description: "Free-time trip: Casey is offering a ride to Halifax in a 2022 Volkswagen Golf this weekend. $38 per rider." }
 ];
