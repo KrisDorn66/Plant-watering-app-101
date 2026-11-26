@@ -12,12 +12,16 @@ Keep this up to date as you go — a few lines per work session is enough. It's 
 
 ### Session 1 — 2026-11-26 — driver: not recorded
 
-- **Goal for this session:** Describe Help Wheels, a ride-sharing idea for StFX students, in the existing website and replace its placeholder examples.
+- **Goal for this session:** Build out the Help Wheels concept in the existing StFX student website prototype: describe the service, add realistic sample rides, explain its service fee, improve Save feedback, and add colorful car and map details.
 - **Key prompts we gave Copilot** (paste the important ones):
   1. “Make me a website that connects STFX university students without a car to students with a car. Call it Help Wheels.”
   2. “Update `data.js` and the text in `index.html` so the site describes our startup. Don't change the layout yet.”
-- **What worked:** Updated the site title, homepage, Explore and About copy to explain how Help Wheels connects StFX students who need rides with students willing to drive. Replaced the six generic examples with fictional grocery, Antigonish, Halifax and New Glasgow rides, including driver first names, car models and sample fares. Kept the existing layout and interactions. Checked the data syntax, sample listing fields and diff formatting.
-- **What broke, and how we fixed it:** An initial broader layout change was reverted. The follow-up stayed within the requested scope and changed only the startup copy and ride data.
+  3. “When I click save a ride, nothing happens.”
+  4. “Can you add options for rides that are to montreal? this will show that it's also a way for people to get home for the holidays, reading breaks, instead of flights.”
+  5. “Can you add more in the about page, saying that Help Wheels take 20% of the price before it's given to the customer”
+  6. “add little cars and maps throughout the whole website to bring color”
+- **What worked:** Updated the site title and homepage, Explore, and About copy to explain how Help Wheels connects StFX students who need rides with students willing to drive. Replaced the six generic examples with fictional grocery, Antigonish, Halifax and New Glasgow rides, then added two Montreal rides for reading break and holiday travel. Added the 20% service-fee explanation. Improved Save/unsave feedback so the button updates in place, the saved count announces the result, and blocked browser storage is reported. Added decorative, screen-reader-hidden cars and route-map details across the pages, with the larger illustration hidden on narrower screens. Checked JavaScript syntax, HTML parsing, CSS brace balance, ride data, Save/unsave and storage-failure behavior, and diff formatting.
+- **What broke, and how we fixed it:** An initial broader layout change was reverted. The existing Save handler did save rides, but rebuilding the list made its feedback easy to miss; it now updates the clicked button in place and announces the result. Browser-storage failure now gets explicit feedback.
 - **Committed?** no — changes are uncommitted.
 
 Copy this block for each session.
