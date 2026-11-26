@@ -25,13 +25,18 @@
     set: function (key, value) {
       try {
         localStorage.setItem(key, JSON.stringify(value));
+        return true;
       } catch (error) {
-        // storage blocked (e.g. private window): ignore
+        return false;
       }
     }
   };
 
   let savedIds = storage.get("savedIds", []);
+  if (!Array.isArray(savedIds)) {
+    savedIds = [];
+  }
+  let savedFeedback = "";
 
   // ----------------------------------------------------------
   // 2. Put the startup's name and pitch on the page.
@@ -83,6 +88,11 @@
     const card = document.createElement("article");
     card.className = "card";
 
+    const car = document.createElement("span");
+    car.className = "listing-car";
+    car.textContent = "🚙";
+    car.setAttribute("aria-hidden", "true");
+
     const tag = document.createElement("span");
     tag.className = "tag";
     tag.textContent = item.category;
@@ -100,21 +110,38 @@
     button.textContent = isSaved ? "Saved ✓" : "Save";
     button.setAttribute("aria-pressed", isSaved ? "true" : "false");
     button.addEventListener("click", function () {
-      toggleSaved(item.id);
+      toggleSaved(item.id, button);
     });
 
-    card.append(tag, title, text, button);
+    card.append(car, tag, title, text, button);
     return card;
   }
 
-  function toggleSaved(id) {
-    if (savedIds.indexOf(id) === -1) {
+  function toggleSaved(id, button) {
+    const isSaving = savedIds.indexOf(id) === -1;
+    if (isSaving) {
       savedIds.push(id);
     } else {
       savedIds = savedIds.filter(function (savedId) { return savedId !== id; });
     }
-    storage.set("savedIds", savedIds);
-    renderListings();
+    const persisted = storage.set("savedIds", savedIds);
+    button.textContent = isSaving ? "Saved ✓" : "Save";
+    button.setAttribute("aria-pressed", isSaving ? "true" : "false");
+    savedFeedback = persisted
+      ? (isSaving ? "Ride saved." : "Ride removed from saved rides.")
+      : "Ride updated for this visit, but browser storage is unavailable.";
+    updateSavedCount();
+  }
+
+  function updateSavedCount() {
+    if (savedIds.length === 0) {
+      savedCount.textContent = savedFeedback || "Tap Save on anything you like.";
+      return;
+    }
+
+    const rideLabel = savedIds.length === 1 ? "ride" : "rides";
+    const summary = "You've saved " + savedIds.length + " " + rideLabel + " on this device.";
+    savedCount.textContent = savedFeedback ? savedFeedback + " " + summary : summary;
   }
 
   function renderListings() {
@@ -126,9 +153,7 @@
 
     grid.replaceChildren.apply(grid, matches.map(makeCard));
     emptyMessage.hidden = matches.length > 0;
-    savedCount.textContent = savedIds.length === 0
-      ? "Tap Save on anything you like."
-      : "You've saved " + savedIds.length + " item(s) on this device.";
+    updateSavedCount();
   }
 
   searchBox.addEventListener("input", renderListings);
