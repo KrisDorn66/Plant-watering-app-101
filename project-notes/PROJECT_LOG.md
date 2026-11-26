@@ -51,7 +51,9 @@ Copy this block for each session.
 
 | Date | What went wrong | What we tried | What finally fixed it |
 |---|---|---|---|
-| | | | |
+| 2026-11-26 | An initial broader layout change went beyond the intended scope. | Reverted that layout change. | Kept the existing layout and made only the requested content and feature updates. |
+| 2026-11-26 | Save/unsave feedback was easy to miss after the ride list refreshed. | Updated the clicked button and announced the result in the saved-rides status. | Keep the list in place and provide immediate, accessible feedback. |
+| 2026-11-26 | Browser storage can be blocked or unavailable, so a save may not persist. | Checked the storage result instead of assuming it succeeded. | Show explicit feedback when storage is unavailable. |
 
 ## What a real version would need
 
