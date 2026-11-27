@@ -10,7 +10,7 @@ Keep this up to date as you go — a few lines per work session is enough. It's 
 
 ## Work sessions
 
-### Session 1 — 2026-11-26 — driver: not recorded
+### Session 1 — 2026-11-26 — driver: Kristen
 
 - **Goal for this session:** Build out the Help Wheels concept in the existing StFX student website prototype: describe the service, add realistic sample rides, explain its service fee, improve Save feedback, and add colorful car and map details.
 - **Key prompts we gave Copilot** (paste the important ones):
@@ -24,7 +24,7 @@ Keep this up to date as you go — a few lines per work session is enough. It's 
 - **What broke, and how we fixed it:** An initial broader layout change was reverted. The existing Save handler did save rides, but rebuilding the list made its feedback easy to miss; it now updates the clicked button in place and announces the result. Browser-storage failure now gets explicit feedback.
 - **Committed?** yes — included in the “project log 1” and follow-up feature commits.
 
-### Session 2 — 2026-11-26 — driver: not recorded
+### Session 2 — 2026-11-26 — driver: Kristen
 
 - **Goal for this session:** Add a page where drivers can share their information and planned trips.
 - **Key prompts we gave Copilot** (paste the important ones):
@@ -33,7 +33,7 @@ Keep this up to date as you go — a few lines per work session is enough. It's 
 - **What broke, and how we fixed it:** Nothing reported.
 - **Committed?** yes — included in the “Driver input,” “Project log 2,” and follow-up feature commits.
 
-### Session 3 — 2026-11-26 — driver: not recorded
+### Session 3 — 2026-11-26 — driver: Kristen
 
 - **Goal for this session:** Make the website title and main heading more prominent and experiment with a thinner cursive style.
 - **Key prompts we gave Copilot** (paste the important ones):
@@ -43,7 +43,7 @@ Keep this up to date as you go — a few lines per work session is enough. It's 
 - **What broke, and how we fixed it:** No technical problem was reported. The cursive treatment was later replaced when the design direction changed to a more professional sans-serif style.
 - **Committed?** yes — included in the “Font” commits.
 
-### Session 4 — 2026-11-27 — driver: not recorded
+### Session 4 — 2026-11-27 — driver: Kristen
 
 - **Goal for this session:** Improve the visual and informational consistency of Help Wheels by removing cursive branding, adding mixed rider reviews, clarifying available trip destinations, documenting the driver-verification process, applying the StFX navy-and-white identity, and adding polished brand and button interactions.
 - **Key prompts we gave Copilot** (paste the important ones):
