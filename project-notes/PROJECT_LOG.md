@@ -101,7 +101,14 @@ Everything we wanted but faked or left out — real logins, a real database, pay
 
 | Feature we faked or skipped | Why a real company would need it | How hard / expensive? |
 |---|---|---|
-| | | |
+| User accounts and student eligibility | Secure sign-up, profiles, and a way to confirm that riders and drivers belong to the StFX community would make trips accountable and limit access to the intended users. | Medium to high: integrate an authentication service and build account, recovery, and verification flows; ongoing support is needed. |
+| Shared backend and database | Trips, reviews, and saved information currently live in each visitor's browser, so posts do not reach other users and can be lost when browser data is cleared. A real service needs synchronized data, server-side validation, backups, and access controls. | High: build and operate an API and database, with ongoing hosting and maintenance costs. |
+| Payments and driver payouts | The prototype describes a 20% service fee but does not collect fares or pay drivers. A real service needs checkout, the 80/20 split, refunds, cancellations, and dispute handling. | High: integrate a payment provider, meet its requirements, and budget for transaction fees and financial operations. |
+| Driver licence verification | The About page describes third-party licence checks, but the prototype does not perform them. A real service needs a secure verification workflow and a way to approve or reject drivers while retaining as little sensitive data as possible. | Medium to high: connect a vetted verification provider and pay per check; define review and exception handling. |
+| Route matching and trip updates | Sample rides and text search demonstrate the idea, but real riders need accurate routes, available seats, timely trip changes, and notifications. | Medium to high: add mapping/geocoding and notification services, then maintain them as the service grows. |
+| Safety, moderation, and customer support | Real trips involve strangers and can lead to unsafe conduct, fraudulent listings, or disputes. Riders need reporting and blocking, review moderation, cancellation help, and a clear incident-response process. | High and ongoing: build moderation tools and staff a trained support function, especially as trip volume grows. |
+| Security, privacy, and legal requirements | A production service would handle identity, contact, trip, and possibly payment information. It needs secure access, data minimization, retention rules, clear privacy terms, and advice on transportation, liability, and insurance obligations. | High and ongoing: security engineering and audits, legal advice, and appropriate insurance all add recurring costs. |
+| Production hosting and operations | The static prototype has no production service monitoring or operational support. A real company needs reliable hosting, HTTPS, backups, deployment checks, monitoring, and a plan for outages. | Medium to start, then ongoing cloud and engineering costs that increase with usage. |
 
 ## Reflection (fill in at the end)
 
