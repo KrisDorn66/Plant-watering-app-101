@@ -65,19 +65,6 @@ Keep this up to date as you go — a few lines per work session is enough. It's 
 - **What broke, and how we fixed it:** The cursive font rules were found in two specific heading and brand styles; both were replaced with the existing professional font variable. The review implementation initially loaded browser-saved reviews alone; it was adjusted to combine fictional starter reviews with submitted reviews, and submitted reviews are still stored separately in localStorage. An experimental wheel-styled brand change was added and then removed completely at the user's request, restoring the plain brand text. The About, homepage, Explore, and metadata text initially implied that Montreal was the main or only long trip; the copy was revised to describe local and long-distance travel and show Montreal as one example. Several fixed green and warm colors outside the original variables remained after the palette change, so they were replaced with navy, pale-blue, and white equivalents. The first navy value looked too dark, so it was brightened to a more vibrant accessible blue. The first full-screen greeting implementation was too prominent and lasted two seconds; the text size was reduced and the overlay and navigation delay were shortened to one second. Because repeated clicks could trigger actions twice, the click handler now tracks delayed elements and prevents duplicate interaction while the greeting is active.
 - **Committed?** yes — included in the “Project log 3,” “Font,” “Verification,” and “Final Touches” commits.
 
-Copy this block for each session.
-
-### Session — [date] — driver: [first name]
-
-- **Goal for this session:**
-- **Key prompts we gave Copilot** (paste the important ones):
-  1.
-  2.
-- **What worked:**
-- **What broke, and how we fixed it:**
-- **Committed?** yes / no — commit message:
-
----
 
 ## Things that broke (running list)
 
@@ -114,5 +101,8 @@ Everything we wanted but faked or left out — real logins, a real database, pay
 ## Reflection (fill in at the end)
 
 1. What surprised you most about building software with AI?
+What surprised me the most about building software with AI was the speed and simplicity of the product. I assumed my initial prompt where I communicated my idea and asked it to build a website would've taken at least 10 minutes. Not only was it done fast, but the website it built was simple and easy to navigate right from the start. It goes to show that AI, when used with the correct instructions, and limitations, it can certainly outperform and be more efficient than humans. It's important to note that the final result took many small prompts to get it where it is now. 
 2. Which parts were easy, and which were hard? Why do you think that is?
+The easiest parts were the fact that AI created what I wanted, with the desired subpages, features and illustrations. It made the overall process easier because it saved me tons of time. Searching for the exact car that matches the drivers post and description on the website would've taken me ages, and AI did it in minutes. I think the reason for this is the capabilities AI has. It was interesting to see this firsthand, since I usually just use AI for help with school, not for building websites and making them attractive. I wouldn't say that there were hard parts of using AI for me, but a lot of trial and error. It took small prompts for it to replicate exactly what I wanted but once I learnt that, the issue was resolved. The most challenging part was figuring out how to navigate the GitHub code space and committing changes. 
 3. If a competitor had the same AI tool, how long would it take them to copy your site?
+I think it would take them about a day. But, as mentioned, Help Wheels isn't just a website. It's built on human trust, community and connection. This is what would take the longest to copy. But, if a competitor actually wanted to implement this, it would take much longer. Payment, driver verification, insurance and moderation research would take a long time, as well as implementing it into the website. 
