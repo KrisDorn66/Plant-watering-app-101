@@ -53,8 +53,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   text-decoration: none;
 }
 #brand-name {
-  font-family: "URW Chancery L", "Apple Chancery", "Segoe Script", cursive;
-  font-weight: 400;
+  font-family: var(--font);
+  font-weight: 700;
   line-height: 1;
 }
 .brand-car { font-size: 1.3rem; }
@@ -88,8 +88,8 @@ h1 { line-height: 1.2; }
 }
 .hero h1 {
   color: #284f47;
-  font-family: "URW Chancery L", "Apple Chancery", "Segoe Script", cursive;
-  font-weight: 400;
+  font-family: var(--font);
+  font-weight: 700;
   font-size: clamp(2.25rem, 5vw, 3.25rem);
   margin: 8px 0 16px;
 }
