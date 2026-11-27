@@ -67,15 +67,34 @@ const VEHICLE_PHOTOS = {
   }
 };
 
+function dateAfterDays(days) {
+  const date = new Date();
+  date.setDate(date.getDate() + days);
+  return date.getFullYear() + "-" +
+    String(date.getMonth() + 1).padStart(2, "0") + "-" +
+    String(date.getDate()).padStart(2, "0");
+}
+
+function daysUntilNextWeekday(weekday) {
+  const days = (weekday - new Date().getDay() + 7) % 7;
+  return days || 7;
+}
+
+function nextDecember15() {
+  const now = new Date();
+  const year = now.getFullYear() + (now.getMonth() === 11 && now.getDate() >= 15 ? 1 : 0);
+  return year + "-12-15";
+}
+
 const LISTINGS = [
-  { id: 1, name: "Town run with Jamie", category: "Grocery run", vehicleModel: "Honda Civic", description: "Going anyway: Jamie is driving a 2018 Honda Civic from campus to Antigonish groceries this afternoon. $3 per rider." },
-  { id: 2, name: "Halifax with Morgan", category: "Halifax", vehicleModel: "Toyota Corolla", description: "Going anyway: Morgan has room in a 2020 Toyota Corolla for a Saturday trip to Halifax. $18 per rider." },
-  { id: 3, name: "Groceries with Alex", category: "Grocery run", vehicleModel: "Subaru Impreza", description: "Going anyway: Alex is taking a 2017 Subaru Impreza into town tomorrow morning. Space for a few grocery bags. $2 per rider." },
-  { id: 4, name: "New Glasgow with Riley", category: "New Glasgow", vehicleModel: "Mazda CX-5", description: "Free-time trip: Riley can drive a 2019 Mazda CX-5 to New Glasgow on Friday afternoon. $24 per rider." },
-  { id: 5, name: "Town trip with Taylor", category: "Grocery run", vehicleModel: "Hyundai Elantra", description: "Free-time trip: Taylor can take you from campus into Antigonish in a 2021 Hyundai Elantra. $10 per rider." },
-  { id: 6, name: "Halifax with Casey", category: "Halifax", vehicleModel: "Volkswagen Golf", description: "Free-time trip: Casey is offering a ride to Halifax in a 2022 Volkswagen Golf this weekend. $38 per rider." },
-  { id: 7, name: "Montreal with Jordan", category: "Montreal", vehicleModel: "Toyota Corolla", description: "Going anyway: Jordan is driving home to Montreal for reading break in a 2019 Toyota Corolla. Leaving Friday morning. $75 per rider." },
-  { id: 8, name: "Holiday ride home with Sam", category: "Montreal", vehicleModel: "Subaru Crosstrek", description: "Free-time trip: Sam is planning a holiday drive from StFX to Montreal in a 2021 Subaru Crosstrek. Flexible departure in December. $110 per rider." }
+  { id: 1, name: "Town run with Jamie", category: "Grocery run", origin: "StFX campus", destination: "Antigonish", departure: dateAfterDays(0), vehicleModel: "Honda Civic", description: "Going anyway: Jamie is driving a 2018 Honda Civic from campus to Antigonish groceries this afternoon. $3 per rider." },
+  { id: 2, name: "Halifax with Morgan", category: "Halifax", origin: "Antigonish", destination: "Halifax", departure: dateAfterDays(daysUntilNextWeekday(6)), vehicleModel: "Toyota Corolla", description: "Going anyway: Morgan has room in a 2020 Toyota Corolla for a Saturday trip to Halifax. $18 per rider." },
+  { id: 3, name: "Groceries with Alex", category: "Grocery run", origin: "StFX campus", destination: "Antigonish", departure: dateAfterDays(1), vehicleModel: "Subaru Impreza", description: "Going anyway: Alex is taking a 2017 Subaru Impreza into town tomorrow morning. Space for a few grocery bags. $2 per rider." },
+  { id: 4, name: "New Glasgow with Riley", category: "New Glasgow", origin: "Antigonish", destination: "New Glasgow", departure: dateAfterDays(daysUntilNextWeekday(5)), vehicleModel: "Mazda CX-5", description: "Free-time trip: Riley can drive a 2019 Mazda CX-5 to New Glasgow on Friday afternoon. $24 per rider." },
+  { id: 5, name: "Town trip with Taylor", category: "Grocery run", origin: "StFX campus", destination: "Antigonish", departure: dateAfterDays(daysUntilNextWeekday(6)), vehicleModel: "Hyundai Elantra", description: "Free-time trip: Taylor can take you from campus into Antigonish in a 2021 Hyundai Elantra. $10 per rider." },
+  { id: 6, name: "Halifax with Casey", category: "Halifax", origin: "Antigonish", destination: "Halifax", departure: dateAfterDays(daysUntilNextWeekday(0)), vehicleModel: "Volkswagen Golf", description: "Free-time trip: Casey is offering a ride to Halifax in a 2022 Volkswagen Golf this weekend. $38 per rider." },
+  { id: 7, name: "Montreal with Jordan", category: "Montreal", origin: "StFX", destination: "Montreal", departure: dateAfterDays(daysUntilNextWeekday(5)), vehicleModel: "Toyota Corolla", description: "Going anyway: Jordan is driving home to Montreal for reading break in a 2019 Toyota Corolla. Leaving Friday morning. $75 per rider." },
+  { id: 8, name: "Holiday ride home with Sam", category: "Montreal", origin: "StFX", destination: "Montreal", departure: nextDecember15(), vehicleModel: "Subaru Crosstrek", description: "Free-time trip: Sam is planning a holiday drive from StFX to Montreal in a 2021 Subaru Crosstrek. Flexible departure in December. $110 per rider." }
 ];
 
 const RIDER_REVIEWS = [

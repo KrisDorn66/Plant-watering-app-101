@@ -80,10 +80,16 @@
       <h1>Find a ride</h1>
       <p class="muted">Browse fictional rides from the StFX community for local and long-distance travel. Montreal is one example; no other long-distance trips are posted right now.</p>
 
-      <label class="search">
-        <span>Search rides</span>
-        <input type="search" id="search-box" placeholder="Try Montreal, Halifax or grocery run…">
-      </label>
+      <div class="search-filters">
+        <label class="search">
+          <span>Route</span>
+          <input type="search" id="search-box" placeholder="e.g. Antigonish to Halifax">
+        </label>
+        <label class="search">
+          <span>Departure date</span>
+          <input type="date" id="date-filter">
+        </label>
+      </div>
 
       <p class="muted" id="saved-count" aria-live="polite"></p>
       <div class="grid" id="listing-grid"></div>

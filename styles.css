@@ -241,11 +241,17 @@ h1 { line-height: 1.2; }
 }
 
 /* ---------- Explore ---------- */
-.search { display: block; margin: 16px 0; }
+.search-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  max-width: 760px;
+  margin: 16px 0;
+}
+.search { display: block; }
 .search span { display: block; font-weight: 600; margin-bottom: 6px; }
 .search input {
   width: 100%;
-  max-width: 420px;
   padding: 10px 12px;
   font: inherit;
   border: 1px solid var(--border);

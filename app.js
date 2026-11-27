@@ -145,6 +145,7 @@
   // ----------------------------------------------------------
   const grid = document.getElementById("listing-grid");
   const searchBox = document.getElementById("search-box");
+  const dateFilter = document.getElementById("date-filter");
   const emptyMessage = document.getElementById("empty-message");
   const savedCount = document.getElementById("saved-count");
   const tripForm = document.getElementById("trip-form");
@@ -187,6 +188,17 @@
 
     const text = document.createElement("p");
     text.textContent = item.description;
+
+    if (item.origin && item.destination && item.departure) {
+      const tripDetails = document.createElement("p");
+      tripDetails.className = "muted";
+      const departureDate = new Date(item.departure.length === 10
+        ? item.departure + "T00:00:00"
+        : item.departure);
+      tripDetails.textContent = item.origin + " to " + item.destination + " · " +
+        departureDate.toLocaleDateString();
+      card.append(tripDetails);
+    }
 
     const isSaved = savedIds.indexOf(item.id) !== -1;
     const button = document.createElement("button");
@@ -272,9 +284,14 @@
 
   function renderListings() {
     const query = searchBox.value.trim().toLowerCase();
+    const selectedDate = dateFilter.value;
     const matches = driverTrips.concat(LISTINGS).filter(function (item) {
-      const text = (item.name + " " + item.category + " " + item.description).toLowerCase();
-      return text.indexOf(query) !== -1;
+      const route = [item.origin, item.destination].filter(Boolean).join(" to ").toLowerCase();
+      const text = [item.name, item.category, item.description, route].join(" ").toLowerCase();
+      const routeMatches = text.indexOf(query) !== -1;
+      const tripDate = typeof item.departure === "string" ? item.departure.slice(0, 10) : "";
+      const dateMatches = !selectedDate || tripDate === selectedDate;
+      return routeMatches && dateMatches;
     });
 
     grid.replaceChildren.apply(grid, matches.map(makeCard));
@@ -283,6 +300,7 @@
   }
 
   searchBox.addEventListener("input", renderListings);
+  dateFilter.addEventListener("input", renderListings);
 
   tripForm.addEventListener("submit", function (event) {
     event.preventDefault();
@@ -306,6 +324,9 @@
       id: "driver-" + Date.now(),
       name: "Ride to " + destination + " with " + driver,
       category: destination,
+      origin: origin,
+      destination: destination,
+      departure: departure,
       vehicleModel: vehicleModel || null,
       description: origin + " to " + destination + " · " +
         new Date(departure).toLocaleString() + " · " + vehicle + " · " +
