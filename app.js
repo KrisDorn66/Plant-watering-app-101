@@ -97,13 +97,14 @@
       typeof item.description === "string";
   }) : [];
   const storedReviews = storage.get("riderReviews", []);
-  const riderReviews = Array.isArray(storedReviews) ? storedReviews.filter(function (item) {
+  const submittedReviews = Array.isArray(storedReviews) ? storedReviews.filter(function (item) {
     return item && typeof item.id === "string" &&
       typeof item.driver === "string" &&
       typeof item.route === "string" &&
       typeof item.rating === "number" && item.rating >= 1 && item.rating <= 5 &&
       typeof item.text === "string";
   }) : [];
+  const riderReviews = RIDER_REVIEWS.concat(submittedReviews);
 
   function makeCard(item) {
     const card = document.createElement("article");
@@ -302,13 +303,14 @@
       rating: Number(formData.get("rating")),
       text: formData.get("text").trim()
     };
-    const updatedReviews = [review].concat(riderReviews);
+    const updatedReviews = [review].concat(submittedReviews);
 
     if (!storage.set("riderReviews", updatedReviews)) {
       reviewFeedback.textContent = "Could not save your review in this browser. Check your browser storage settings and try again.";
       return;
     }
 
+    submittedReviews.unshift(review);
     riderReviews.unshift(review);
     reviewForm.reset();
     reviewFeedback.textContent = "Review saved in this browser.";

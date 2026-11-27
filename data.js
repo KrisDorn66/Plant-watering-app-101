@@ -13,7 +13,7 @@
 const STARTUP = {
   name: "Help Wheels",
   tagline: "A seat with a fellow student, wherever you're headed.",
-  pitch: "Help Wheels connects StFX students who need a ride with fellow students who have a car and are willing to drive. For holiday and reading breaks, share a ride home to Montreal instead of paying for a flight."
+  pitch: "Help Wheels connects StFX students who need a ride with fellow students who have a car and are willing to drive. It supports local trips and longer trips home or to other destinations during holidays and reading breaks."
 };
 
 const VEHICLE_PHOTOS = {
@@ -76,4 +76,13 @@ const LISTINGS = [
   { id: 6, name: "Halifax with Casey", category: "Halifax", vehicleModel: "Volkswagen Golf", description: "Free-time trip: Casey is offering a ride to Halifax in a 2022 Volkswagen Golf this weekend. $38 per rider." },
   { id: 7, name: "Montreal with Jordan", category: "Montreal", vehicleModel: "Toyota Corolla", description: "Going anyway: Jordan is driving home to Montreal for reading break in a 2019 Toyota Corolla. Leaving Friday morning. $75 per rider." },
   { id: 8, name: "Holiday ride home with Sam", category: "Montreal", vehicleModel: "Subaru Crosstrek", description: "Free-time trip: Sam is planning a holiday drive from StFX to Montreal in a 2021 Subaru Crosstrek. Flexible departure in December. $110 per rider." }
+];
+
+const RIDER_REVIEWS = [
+  { id: "review-morgan", driver: "Morgan", route: "Antigonish to Halifax", rating: 5, text: "Morgan arrived on time, drove safely, and made the trip feel quick. Would definitely ride again." },
+  { id: "review-jordan", driver: "Jordan", route: "StFX to Montreal", rating: 5, text: "The seats were comfortable and we stopped for breaks when needed. Jordan was friendly and kept everyone updated." },
+  { id: "review-alex", driver: "Alex", route: "StFX to Antigonish", rating: 4, text: "A smooth grocery run with plenty of room for bags. Alex left a few minutes late, but communication was good." },
+  { id: "review-riley", driver: "Riley", route: "Antigonish to New Glasgow", rating: 2, text: "The fare was fair, but the pickup was not clear and I waited longer than expected. I would ask for a precise meeting point next time." },
+  { id: "review-taylor", driver: "Taylor", route: "StFX to Antigonish", rating: 3, text: "The ride was affordable and got me to town, although the car was quite cramped with all of the shopping bags." },
+  { id: "review-casey", driver: "Casey", route: "Antigonish to Halifax", rating: 1, text: "Casey cancelled shortly before departure and did not offer another option. The trip was ultimately not reliable." }
 ];
