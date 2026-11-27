@@ -22,7 +22,7 @@ Keep this up to date as you go — a few lines per work session is enough. It's 
   6. “add little cars and maps throughout the whole website to bring color”
 - **What worked:** Updated the site title and homepage, Explore, and About copy to explain how Help Wheels connects StFX students who need rides with students willing to drive. Replaced the six generic examples with fictional grocery, Antigonish, Halifax and New Glasgow rides, then added two Montreal rides for reading break and holiday travel. Added the 20% service-fee explanation. Improved Save/unsave feedback so the button updates in place, the saved count announces the result, and blocked browser storage is reported. Added decorative, screen-reader-hidden cars and route-map details across the pages, with the larger illustration hidden on narrower screens. Checked JavaScript syntax, HTML parsing, CSS brace balance, ride data, Save/unsave and storage-failure behavior, and diff formatting.
 - **What broke, and how we fixed it:** An initial broader layout change was reverted. The existing Save handler did save rides, but rebuilding the list made its feedback easy to miss; it now updates the clicked button in place and announces the result. Browser-storage failure now gets explicit feedback.
-- **Committed?** no — changes are uncommitted.
+- **Committed?** yes — included in the “project log 1” and follow-up feature commits.
 
 ### Session 2 — 2026-11-26 — driver: not recorded
 
@@ -31,9 +31,19 @@ Keep this up to date as you go — a few lines per work session is enough. It's 
   1. “create a page on my website where drivers can post their information and trips”
 - **What worked:** Added a “Post a trip” page with driver name, vehicle, route, departure, seats, fare, and optional notes. New trips are saved in the current browser and appear in Explore, where they can be searched. Added responsive form styling, accessible feedback, and a notice explaining that this prototype uses fictional details and does not share posts between visitors. Checked JavaScript syntax, HTML structure and in-page navigation, and diff formatting.
 - **What broke, and how we fixed it:** Nothing reported.
-- **Committed?** no — changes are uncommitted.
+- **Committed?** yes — included in the “Driver input,” “Project log 2,” and follow-up feature commits.
 
-### Session 3 — 2026-11-27 — driver: not recorded
+### Session 3 — 2026-11-26 — driver: not recorded
+
+- **Goal for this session:** Make the website title and main heading more prominent and experiment with a thinner cursive style.
+- **Key prompts we gave Copilot** (paste the important ones):
+  1. “make the title of my website bigger, and a better font, like cursive”
+  2. “skinny cursive font”
+- **What worked:** Increased the title and hero-heading sizes and changed both to a thinner cursive style.
+- **What broke, and how we fixed it:** No technical problem was reported. The cursive treatment was later replaced when the design direction changed to a more professional sans-serif style.
+- **Committed?** yes — included in the “Font” commits.
+
+### Session 4 — 2026-11-27 — driver: not recorded
 
 - **Goal for this session:** Improve the visual and informational consistency of Help Wheels by removing cursive branding, adding mixed rider reviews, clarifying available trip destinations, documenting the driver-verification process, applying the StFX navy-and-white identity, and adding polished brand and button interactions.
 - **Key prompts we gave Copilot** (paste the important ones):
@@ -53,7 +63,7 @@ Keep this up to date as you go — a few lines per work session is enough. It's 
   14. “make it 1 second, and the hail and health smaller”
 - **What worked:** Changed the brand name and hero heading to a professional sans-serif font stack. Added six fictional rider reviews across ratings from 1 to 5 stars in `data.js`, while preserving the browser-based review form and keeping default and submitted reviews separate. Updated homepage, Explore, metadata, and About copy so Montreal is presented as an example destination rather than the only long-distance option, with an explicit notice that no other long-distance trips are currently posted. Added an About-page explanation that prospective drivers provide their details and complete third-party licence verification before publication. Reworked the shared CSS palette to vibrant navy and white, loaded the Ranade font with fallback fonts, and strengthened contrast across cards and maps. Added a car-style entrance animation for the logo and an accessible, full-screen “Hail and Health” overlay with a brief animated wink. JavaScript syntax was checked after the updates.
 - **What broke, and how we fixed it:** The cursive font rules were found in two specific heading and brand styles; both were replaced with the existing professional font variable. The review implementation initially loaded browser-saved reviews alone; it was adjusted to combine fictional starter reviews with submitted reviews, and submitted reviews are still stored separately in localStorage. An experimental wheel-styled brand change was added and then removed completely at the user's request, restoring the plain brand text. The About, homepage, Explore, and metadata text initially implied that Montreal was the main or only long trip; the copy was revised to describe local and long-distance travel and show Montreal as one example. Several fixed green and warm colors outside the original variables remained after the palette change, so they were replaced with navy, pale-blue, and white equivalents. The first navy value looked too dark, so it was brightened to a more vibrant accessible blue. The first full-screen greeting implementation was too prominent and lasted two seconds; the text size was reduced and the overlay and navigation delay were shortened to one second. Because repeated clicks could trigger actions twice, the click handler now tracks delayed elements and prevents duplicate interaction while the greeting is active.
-- **Committed?** no — changes are uncommitted.
+- **Committed?** yes — included in the “Project log 3,” “Font,” “Verification,” and “Final Touches” commits.
 
 Copy this block for each session.
 
@@ -73,6 +83,7 @@ Copy this block for each session.
 
 | Date | What went wrong | What we tried | What finally fixed it |
 |---|---|---|---|
+| 2026-11-26 | The first title treatment used cursive, which did not fit the later professional visual direction. | Enlarged the headings and tried a thinner cursive style, then reassessed the branding. | Replaced the cursive styling with a professional sans-serif font in the later design pass. |
 | 2026-11-26 | An initial broader layout change went beyond the intended scope. | Reverted that layout change. | Kept the existing layout and made only the requested content and feature updates. |
 | 2026-11-26 | Save/unsave feedback was easy to miss after the ride list refreshed. | Updated the clicked button and announced the result in the saved-rides status. | Keep the list in place and provide immediate, accessible feedback. |
 | 2026-11-26 | Browser storage can be blocked or unavailable, so a save may not persist. | Checked the storage result instead of assuming it succeeded. | Show explicit feedback when storage is unavailable. |
