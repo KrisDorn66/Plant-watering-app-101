@@ -75,3 +75,6 @@ The riskiest dependency is payments, because our 20% revenue passes through it. 
 **Data:** We would hold only trip data (route, date and time) and delete it after a set period. Even this reveals when someone is away from home, so riders' exact home addresses would never be shown to other users, only a pickup area.
  
 **Insurance and legal:** Drivers paid per ride may not be covered by their personal car insurance. We could investigate how Uber insures its drivers and learn from their policies. So, Help Wheels would need to develop its own coverage or rules limiting rides to cost-sharing before launching. In a real-life version, looking through insurance policies, Nova Scotian and Canadian laws is a must. The insurance will be different for “going anyway” and “free time” rides, so this needs to be considered. 
+
+
+**AI use** I used Claude to develop my reasoning and ideas, give feedback on my drafts, improve draft wording (which I rewrote), and make editing, grammar, and wording suggestions. I used GitHub Copilot to build my website, update my project log with sessions, what worked and what didn't and how it was fixed, and what a real version would need.   
