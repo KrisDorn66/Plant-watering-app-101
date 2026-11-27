@@ -7,6 +7,63 @@
 (function () {
   "use strict";
 
+  const hailHealthToast = document.getElementById("hail-health-toast");
+  let hailHealthTimer = null;
+  let toastReleaseTimer = null;
+  const delayedClicks = new WeakSet();
+
+  function showHailAndHealth() {
+    window.clearTimeout(hailHealthTimer);
+    window.clearTimeout(toastReleaseTimer);
+    hailHealthToast.classList.add("is-visible");
+    hailHealthToast.setAttribute("aria-hidden", "false");
+    hailHealthTimer = window.setTimeout(function () {
+      hailHealthToast.classList.remove("is-visible");
+      toastReleaseTimer = window.setTimeout(function () {
+        hailHealthToast.setAttribute("aria-hidden", "true");
+      }, 180);
+    }, 1000);
+  }
+
+  document.addEventListener("click", function (event) {
+    const button = event.target.closest("button");
+    const pageLink = event.target.closest("a.button, nav a, .brand");
+
+    if (button && !delayedClicks.has(button)) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      showHailAndHealth();
+      delayedClicks.add(button);
+      window.setTimeout(function () {
+        if (button.isConnected) {
+          button.click();
+          delayedClicks.delete(button);
+        } else {
+          delayedClicks.delete(button);
+        }
+      }, 1000);
+      return;
+    }
+
+    if (button && delayedClicks.has(button)) {
+      return;
+    }
+
+    if (pageLink && !delayedClicks.has(pageLink)) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      showHailAndHealth();
+      const destination = pageLink.getAttribute("href");
+      delayedClicks.add(pageLink);
+      window.setTimeout(function () {
+        delayedClicks.delete(pageLink);
+        if (destination) {
+          window.location.hash = destination;
+        }
+      }, 1000);
+    }
+  }, true);
+
   // ----------------------------------------------------------
   // 1. Saving things in the browser (localStorage).
   //    This only remembers things on THIS browser on THIS device.

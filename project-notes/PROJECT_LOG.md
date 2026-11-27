@@ -33,6 +33,20 @@ Keep this up to date as you go — a few lines per work session is enough. It's 
 - **What broke, and how we fixed it:** Nothing reported.
 - **Committed?** no — changes are uncommitted.
 
+### Session 3 — 2026-11-27 — driver: not recorded
+
+- **Goal for this session:** Improve the visual and informational consistency of Help Wheels by removing cursive branding, adding mixed rider reviews, clarifying available trip destinations, and documenting the driver-verification process.
+- **Key prompts we gave Copilot** (paste the important ones):
+  1. “Can you change the font to make it more professional, not cursive anymore”
+  2. “Can you add some reviews to the review section, both good and bad”
+  3. “make it clear that the long trips aren't only to montreal, but right now there arent any other long trips posted”
+  4. “make the two e's in wheels look like wheels”
+  5. “undo change”
+  6. “In the about section, talk a little bit about the driver selection process, and before being published as a driver, they go thrugh 3rd party verification of their liscence”
+- **What worked:** Changed the brand name and hero heading to a professional sans-serif font stack. Added six fictional rider reviews across ratings from 1 to 5 stars in `data.js`, while preserving the browser-based review form and keeping default and submitted reviews separate. Updated homepage, Explore, metadata, and About copy so Montreal is presented as an example destination rather than the only long-distance option, with an explicit notice that no other long-distance trips are currently posted. Added an About-page explanation that prospective drivers provide their details and complete third-party licence verification before publication. JavaScript syntax was checked after the updates.
+- **What broke, and how we fixed it:** The cursive font rules were found in two specific heading and brand styles; both were replaced with the existing professional font variable. The review implementation initially loaded browser-saved reviews alone; it was adjusted to combine fictional starter reviews with submitted reviews, and submitted reviews are still stored separately in localStorage. An experimental wheel-styled brand change was added and then removed completely at the user's request, restoring the plain brand text. The About, homepage, Explore, and metadata text initially implied that Montreal was the main or only long trip; the copy was revised to describe local and long-distance travel and show Montreal as one example.
+- **Committed?** no — changes are uncommitted.
+
 Copy this block for each session.
 
 ### Session — [date] — driver: [first name]
@@ -54,6 +68,10 @@ Copy this block for each session.
 | 2026-11-26 | An initial broader layout change went beyond the intended scope. | Reverted that layout change. | Kept the existing layout and made only the requested content and feature updates. |
 | 2026-11-26 | Save/unsave feedback was easy to miss after the ride list refreshed. | Updated the clicked button and announced the result in the saved-rides status. | Keep the list in place and provide immediate, accessible feedback. |
 | 2026-11-26 | Browser storage can be blocked or unavailable, so a save may not persist. | Checked the storage result instead of assuming it succeeded. | Show explicit feedback when storage is unavailable. |
+| 2026-11-27 | Cursive and script font rules remained on the brand name and hero heading. | Replaced them with the existing sans-serif `--font` variable and bold weight. | Re-run searches for old cursive font names and remove every remaining cursive reference. |
+| 2026-11-27 | The review page had no starting examples and could treat saved reviews as the complete list. | Added mixed fictional 1–5 star reviews and separated starter reviews from browser-submitted reviews. | Combine starter and submitted reviews for display while storing only submitted reviews in localStorage. |
+| 2026-11-27 | Homepage and Explore copy could imply that Montreal is the only long-distance destination. | Revised homepage, metadata, and Explore text to describe general local and long-distance trips. | Explicitly state that Montreal is an example and that no other long-distance trips are posted yet. |
+| 2026-11-27 | An experimental wheel-letter brand treatment was outside the requested final design after it was removed. | Restored plain brand text in JavaScript and removed the associated CSS styles. | Keep the brand name as ordinary text unless a finalized, accessible design is requested. |
 
 ## What a real version would need
 
