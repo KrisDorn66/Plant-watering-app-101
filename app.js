@@ -8,11 +8,18 @@
   "use strict";
 
   const hailHealthToast = document.getElementById("hail-health-toast");
+  const maxHailHealthDisplays = 3;
+  let hailHealthDisplayCount = 0;
   let hailHealthTimer = null;
   let toastReleaseTimer = null;
   const delayedClicks = new WeakSet();
 
   function showHailAndHealth() {
+    if (hailHealthDisplayCount >= maxHailHealthDisplays) {
+      return;
+    }
+
+    hailHealthDisplayCount += 1;
     window.clearTimeout(hailHealthTimer);
     window.clearTimeout(toastReleaseTimer);
     hailHealthToast.classList.add("is-visible");
@@ -29,7 +36,7 @@
     const button = event.target.closest("button");
     const pageLink = event.target.closest("a.button, nav a, .brand");
 
-    if (button && !delayedClicks.has(button)) {
+    if (button && !delayedClicks.has(button) && hailHealthDisplayCount < maxHailHealthDisplays) {
       event.preventDefault();
       event.stopImmediatePropagation();
       showHailAndHealth();
@@ -49,7 +56,7 @@
       return;
     }
 
-    if (pageLink && !delayedClicks.has(pageLink)) {
+    if (pageLink && !delayedClicks.has(pageLink) && hailHealthDisplayCount < maxHailHealthDisplays) {
       event.preventDefault();
       event.stopImmediatePropagation();
       showHailAndHealth();
