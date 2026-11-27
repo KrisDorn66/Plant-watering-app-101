@@ -61,12 +61,12 @@ A well-funded competitor could copy our features in weeks, but not the trust of 
 A real version of Help Wheels would not run on its own servers. It would use cloud services for each need listed in my log's "real version" table.
  
 - User accounts and student eligibility:SaaS, such as Auth0 or Firebase Authentication, to handle logins and check StFX email addresses.
-- Payments and driver payouts: SaaS, such as Stripe, since handling card data ourselves would be a security and legal risk.
-- Database and hosting: PaaS, such as Render or Firebase, so a small team does not have to manage servers.
-- Maps and route matching: SaaS, such as the Google Maps API.
+- Payments and driver payouts: SaaS, since handling card data ourselves would be a security and legal risk.
+- Database and hosting: PaaS, so a small team does not have to manage servers.
+- Maps and route matching: SaaS
 - Driver licence verification and background checks: a third-party SaaS verification service.
 
-The riskiest dependency is payments, because our 20% revenue passes through it. If the provider failed or raised its fees, we could not collect or pay out, and the fees could eat into our net income. We would reduce this by keeping payment logic separate in the app so we can switch providers, and by building the fee into the fare so a price increase does not make a ride unprofitable. 
+The riskiest dependency is payments, because our 20% revenue passes through it. If the provider went down, we could not collect fares and pay the drivers. If the provider raised its prices, the fees could eat into our net income. We would reduce this by keeping payment information separate in the app so we can switch providers, and by building the fee into the fare so a price increase does not make a ride unprofitable. 
 
 
 ## 6. Risks and ethics
